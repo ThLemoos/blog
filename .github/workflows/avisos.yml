@@ -1,0 +1,24 @@
+name: Avisos do blog
+on:
+  schedule:
+    - cron: '7,37 * * * *'   # a cada 30 min (o GitHub pode atrasar um pouco)
+  workflow_dispatch:
+jobs:
+  enviar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 20 }
+      - run: npm install --omit=dev
+        working-directory: notificacoes
+      - run: node enviar.mjs
+        working-directory: notificacoes
+        env:
+          FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+          VAPID_PUBLIC: ${{ secrets.VAPID_PUBLIC }}
+          VAPID_PRIVATE: ${{ secrets.VAPID_PRIVATE }}
+          VAPID_EMAIL: ${{ secrets.VAPID_EMAIL }}

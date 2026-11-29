@@ -1,0 +1,21 @@
+/* Apresentação "O que há de novo" */
+.ap{margin:auto;width:min(92vw,440px);max-height:92dvh;overflow-y:auto;padding:1rem 1.4rem 1.4rem;text-align:center;border-radius:26px;border:1px solid rgba(183,156,255,.35);background:linear-gradient(165deg,#2b1440,#170b24 70%);color:#f7ecf1;box-shadow:0 30px 80px rgba(0,0,0,.55)}
+.ap::backdrop{background:rgba(10,4,18,.82);backdrop-filter:blur(4px)}
+.ap button{cursor:pointer}
+.ap .ap-pular{display:block;margin-left:auto;background:none;border:0;color:#b9a6c4;font:400 .78rem 'JetBrains Mono',monospace;min-height:40px}
+.ap-corpo{min-height:17rem;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:1rem}
+.ap-emoji{font-size:4rem;line-height:1;filter:drop-shadow(0 0 22px rgba(255,93,143,.55))}
+.ap h2{font:italic 300 1.85rem/1.25 'Fraunces',serif;color:#f6d9b0;margin:0;text-align:center}
+.ap p{margin:0;font:400 1.02rem/1.65 'DM Sans',sans-serif;color:#e4d5e8}
+.ap-pontos{display:flex;justify-content:center;gap:.45rem;margin:1.1rem 0}
+.ap-pontos i{width:8px;height:8px;border-radius:8px;background:rgba(183,156,255,.3);transition:width .25s}
+.ap-pontos i.on{width:22px;background:#ff5d8f}
+.ap-acoes{display:flex;gap:.7rem}
+.ap-acoes button{flex:1;min-height:48px;border-radius:999px;font:700 1rem 'DM Sans',sans-serif}
+.ap-voltar{background:none;border:1px solid rgba(183,156,255,.35);color:#f7ecf1}
+.ap-seguir{border:0;background:linear-gradient(120deg,#f6d9b0,#ff5d8f);color:#2a0f26}
+.ap-entra{animation:ap-entra .35s ease both}
+@keyframes ap-entra{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.ap-entra{animation:none}.ap-pontos i{transition:none}}
+.ap-guardada{min-height:40px;padding:.45rem 1rem;border-radius:999px;border:1px solid rgba(246,217,176,.45);background:rgba(246,217,176,.1);color:#f6d9b0;font:500 .9rem 'DM Sans',sans-serif;cursor:pointer}
+.ap-fim{text-align:center;position:relative;z-index:1;padding:1rem}

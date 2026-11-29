@@ -24,6 +24,7 @@
     <link rel="stylesheet" href="css/surpresa3.css">
     <link rel="stylesheet" href="css/segredo.css">
     <link rel="stylesheet" href="css/novo.css">
+    <link rel="stylesheet" href="css/novidades.css">
 </head>
 
 <body>
@@ -31,11 +32,23 @@
 
     <main>
         <section class="hero">
+            <div class="hero-top">
+                <div class="mono-sel" aria-hidden="true"><span>T</span><i>&amp;</i><span>S</span></div>
+                <!-- DIAS JUNTOS: preencha data-desde com a data de vocês (AAAA-MM-DD) e o contador aparece -->
+                <span class="chip" id="juntos" data-desde="" hidden></span>
+            </div>
             <h1>Oi, <b data-nome>branquinha</b>.<br>Preparada pra<br>um lugar virtual só nosso?</h1>
             <p>Se envolver com um desenvolvedor dá nisso. Quando quero dizer algo importante, eu <span class="code">uso
                     códigos</span>.</p>
             <div class="hint">role pra baixo ↓</div>
         </section>
+
+        <!-- próximo encontro (você atualiza pelo painel) -->
+        <div class="enc" id="encontro" hidden></div>
+        <div style="text-align:center;position:relative;z-index:1">
+            <button type="button" class="cta" id="avisar-me" hidden>🔔 Me avisa quando tiver coisa nova</button>
+            <p class="nv-mini" id="avisar-st" role="status"></p>
+        </div>
 
         <section>
             <article class="letter">
@@ -195,6 +208,54 @@
             </div>
         </section>
 
+        <section class="next" id="nosso-canto" style="min-height:0">
+            <h2 class="rv">Nosso <em>cantinho</em></h2>
+            <div class="post-grid">
+                <a class="post rv" href="posts/abra-quando.html">
+                    <span class="pn">💌 cofre</span>
+                    <h3>Abra quando…</h3>
+                    <p>Uma cartinha pra cada momento.</p>
+                    <span class="mark" aria-hidden="true">Abrir</span>
+                </a>
+                <a class="post rv" href="posts/pergunta.html">
+                    <span class="pn">💬 todo dia</span>
+                    <h3>Pergunta do dia</h3>
+                    <p>Responda e descubra a minha.</p>
+                    <span class="mark" aria-hidden="true">Abrir</span>
+                </a>
+                <a class="post rv" href="posts/playlist.html">
+                    <span class="pn">🎶 juntos</span>
+                    <h3>Nossa playlist</h3>
+                    <p>Músicas com recado.</p>
+                    <span class="mark" aria-hidden="true">Abrir</span>
+                </a>
+                <a class="post rv" href="posts/linha-do-tempo.html">
+                    <span class="pn">📸 memórias</span>
+                    <h3>Linha do tempo</h3>
+                    <p>Nossa história em fotos.</p>
+                    <span class="mark" aria-hidden="true">Abrir</span>
+                </a>
+                <a class="post rv" href="posts/roleta.html">
+                    <span class="pn">🎡 date</span>
+                    <h3>Roleta de date</h3>
+                    <p>O que a gente faz agora?</p>
+                    <span class="mark" aria-hidden="true">Abrir</span>
+                </a>
+                <a class="post rv" href="posts/quiz.html">
+                    <span class="pn">🧠 quiz</span>
+                    <h3>Quanto você me conhece?</h3>
+                    <p>Vale pontuação.</p>
+                    <span class="mark" aria-hidden="true">Abrir</span>
+                </a>
+                <a class="post rv" href="posts/voz.html">
+                    <span class="pn">🎙️ áudio</span>
+                    <h3>Mensagem de voz</h3>
+                    <p>Coloque o fone.</p>
+                    <span class="mark" aria-hidden="true">Abrir</span>
+                </a>
+            </div>
+        </section>
+
         <section class="next cartas" id="cartas">
             <h2 class="rv"><em>&amp; surpresas</em></h2>
             <p class="rv d1" id="cartas-txt">Aqui ficam guardadas as coisas que serão desbloqueadas.<br>Só vai ficar
@@ -295,8 +356,10 @@
             if (Surpresa3.liberada()) destrancar();
         })();
     </script>
+    <script type="module" src="js/home-novidades.js"></script>
     <script src="js/novo.js"></script>
+    <script src="js/tema.js" defer></script>
     <script src="js/pwa.js"></script>
 </body>
 
-</html>
+</html>

@@ -1,0 +1,75 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // TROQUE pelo UID da SUA conta (Console > Authentication > Usuários > coluna "UID do usuário").
+    function dono() { return request.auth != null && request.auth.uid == 'COLE_SEU_UID'; }
+    function texto(v, max) { return v is string && v.size() <= max; }
+    function criadoAgora() { return request.resource.data.criadoEm == request.time; }
+    function campos(lista) { return request.resource.data.keys().hasOnly(lista); }
+
+    // ===== o que o blog já usava =====
+    match /respostas/{id}  { allow create: if true; allow read, update, delete: if dono(); }
+    match /posts_dela/{id} { allow create: if true; allow read, update, delete: if dono(); }
+    match /recados/{id}    { allow create: if true; allow read, update, delete: if dono(); }
+    match /memorias/{id}   { allow read: if true; allow write: if dono(); }
+    match /noite/{id}      { allow read: if true; allow write: if dono(); }
+
+    // ===== novidades =====
+    match /reacoes/{id} {
+      allow create: if campos(['pagina','post','tipo','frase','criadoEm']) && criadoAgora()
+        && request.resource.data.tipo in ['amei','ri','chorei']
+        && texto(request.resource.data.frase, 200) && texto(request.resource.data.post, 100) && texto(request.resource.data.pagina, 60);
+      allow read, delete: if dono();
+    }
+
+    // pergunta do dia: um só lê a resposta do outro depois que a própria existe
+    match /perguntas/{dia}/respostas/{quem} {
+      function respondeu(q) { return exists(/databases/$(database)/documents/perguntas/$(dia)/respostas/$(q)); }
+      allow get: if (quem == 'ela' && (!dono() || respondeu('ele')))
+                 || (quem == 'ele' && (dono() || respondeu('ela')));
+      allow create: if ((quem == 'ela' && !dono()) || (quem == 'ele' && dono()))
+        && campos(['texto','pergunta','dia','criadoEm']) && criadoAgora()
+        && texto(request.resource.data.texto, 800) && texto(request.resource.data.pergunta, 300)
+        && request.resource.data.dia == dia;
+      allow delete: if dono() && quem == 'ele';
+    }
+
+    match /playlist/{id} {
+      allow read: if true;
+      allow create: if campos(['url','nome','recado','quem','criadoEm']) && criadoAgora()
+        && texto(request.resource.data.url, 300) && request.resource.data.url.matches('https://.*')
+        && texto(request.resource.data.nome, 120) && texto(request.resource.data.recado, 300)
+        && request.resource.data.quem == (dono() ? 'ele' : 'ela');
+      allow delete: if dono();
+    }
+
+    match /linha/{id} {
+      allow read: if true;
+      allow create: if campos(['img','data','legenda','local','quem','criadoEm']) && criadoAgora()
+        && texto(request.resource.data.img, 300000) && request.resource.data.img.matches('data:image/jpeg;base64,.*')
+        && request.resource.data.data.matches('[0-9]{4}-[0-9]{2}-[0-9]{2}')
+        && texto(request.resource.data.legenda, 200) && texto(request.resource.data.local, 100)
+        && request.resource.data.quem == (dono() ? 'ele' : 'ela');
+      allow delete: if dono();
+    }
+
+    match /ideias/{id} {
+      allow read: if true;
+      allow create: if campos(['texto','feito','feitoEm','criadoEm']) && criadoAgora()
+        && texto(request.resource.data.texto, 120) && request.resource.data.feito == false;
+      allow update: if request.resource.data.diff(resource.data).affectedKeys().hasOnly(['feito','feitoEm'])
+        && request.resource.data.feito is bool;
+      allow delete: if dono();
+    }
+
+    match /config/{id} { allow read: if id in ['encontro','trilha'] || dono(); allow write: if dono(); }
+    match /avisos/{id} { allow read, write: if dono(); }
+
+    match /inscricoes/{id} {
+      allow create, update: if campos(['sub','atualizadoEm']) && texto(request.resource.data.sub, 2000)
+        && request.resource.data.atualizadoEm == request.time && id.size() == 64;
+      allow read, delete: if dono();
+    }
+  }
+}

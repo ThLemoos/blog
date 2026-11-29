@@ -2,9 +2,9 @@
 // Estratégia: REDE PRIMEIRO. Com internet, o app sempre busca a versão mais nova
 // (ignorando o cache do navegador); sem internet, usa a última cópia guardada.
 // Assim, tudo que você publicar no GitHub aparece no app instalado.
-const CACHE = 'nosso-blog-v3';
+const CACHE = 'nosso-blog-v7';
 const CORE = ['./', 'index.html', 'posts/post-2.html', 'css/style.css', 'css/carta.css', 'css/post2.css',
-  'js/main.js', 'js/charada.js', 'js/carta.js', 'js/post2.js', 'js/pwa.js', 'img/foto.jpg',
+  'js/main.js', 'js/charada.js', 'js/carta.js', 'js/post2.js', 'js/pwa.js', 'js/tema.js', 'img/foto.jpg',
   'manifest.webmanifest', 'img/icons/icon-192.png'];
 
 self.addEventListener('install', e => {
@@ -55,13 +55,26 @@ self.addEventListener('fetch', e => {
   }
 });
 
-// Clicar na notificação abre/foca o painel
+// Notificação enviada pelo GitHub Actions
+self.addEventListener('push', e => {
+  let d = {};
+  try { d = e.data.json(); } catch (_) { }
+  e.waitUntil(self.registration.showNotification(d.titulo || 'Nosso blog 💜', {
+    body: d.corpo || 'Tem coisa nova no nosso blog.', icon: 'img/icons/icon-192.png', badge: 'img/icons/icon-192.png',
+    data: { url: d.url || './' }
+  }));
+});
+
+// Clicar na notificação: a do blog abre a página indicada; a do painel abre o painel
 self.addEventListener('notificationclick', e => {
   e.notification.close();
   e.waitUntil((async () => {
-    const alvo = new URL('admin.html', self.registration.scope).href;
+    const destino = e.notification.data && e.notification.data.url;
+    const base = self.registration.scope;
+    let alvo = new URL(destino || 'admin.html', base).href;
+    if (!alvo.startsWith(base)) alvo = base; // nunca abre site de fora
     const lista = await self.clients.matchAll({ type: 'window', includeUncontrolled: true });
-    for (const c of lista) if (c.url.startsWith(alvo) && 'focus' in c) return c.focus();
+    for (const c of lista) if (c.url === alvo && 'focus' in c) return c.focus();
     return self.clients.openWindow(alvo);
   })());
 });

@@ -1,0 +1,12 @@
+/* Playlist */
+.nv-card{margin:1.6rem 0;padding:1.4rem 1.2rem;border-radius:20px;background:rgba(34,16,47,.75);border:1px solid var(--linha)}
+.nv-card h3{font:400 1.35rem/1.35 var(--serif);margin-bottom:.8rem}
+.nv-campo{display:block;width:100%;margin:0 0 .8rem;font:400 1rem var(--sans);color:var(--ink);background:rgba(255,255,255,.07);border:1px solid rgba(183,156,255,.4);border-radius:12px;padding:.8rem .9rem}
+select.nv-campo option{color:#222}
+.nv-st{min-height:1.5em;margin-top:.7rem;color:var(--gold);font-size:.95rem}
+.nv-mini{color:var(--mute);font:400 .78rem var(--mono)}
+.letter .nv-card p{font-size:1.05rem;margin-bottom:.6rem;white-space:pre-wrap;overflow-wrap:anywhere}
+.nv-player{width:100%;border:0;border-radius:12px;margin-top:.7rem}
+.nv-link{background:none;border:0;color:var(--lilac);font:400 .85rem var(--mono);text-decoration:underline;cursor:pointer;padding:.4rem 0;margin-right:1rem}
+a.nv-link{display:inline-block}
+.nv .letter section{min-height:0;display:block;padding:0}

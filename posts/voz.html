@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="robots" content="noindex, nofollow">
+    <title>Mensagem de voz</title>
+    <meta name="theme-color" content="#140a1f">
+    <link rel="manifest" href="../manifest.webmanifest">
+    <link rel="icon" href="../favicon.ico" sizes="48x48">
+    <link rel="apple-touch-icon" href="../img/icons/apple-touch-icon.png">
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;1,9..144,300;1,9..144,600&family=DM+Sans:wght@400;500&family=JetBrains+Mono:wght@400&family=Caveat:wght@500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/novidades.css">
+</head>
+<body>
+    <canvas id="bg" aria-hidden="true"></canvas>
+    <main class="post-page nv">
+        <article class="letter">
+            <a class="back" href="../index.html">← Página Inicial</a>
+            <h2>Mensagem <em>de voz</em></h2>
+            <p>Coloque o fone e escute com calma.</p>
+            <div class="nv-card nv-voz">
+                <h3 id="voz-t"></h3><p id="voz-l"></p>
+                <button type="button" class="nv-play" id="voz-play" aria-label="Tocar">▶</button>
+                <div class="nv-onda" id="onda" aria-hidden="true"></div>
+                <input type="range" id="voz-pos" min="0" max="1000" value="0" aria-label="Posição do áudio">
+                <p class="nv-mini" id="voz-tempo">0:00</p><p class="nv-st" id="voz-st" role="status"></p>
+                <audio id="voz-audio" preload="metadata"></audio>
+            </div>
+        </article>
+    </main>
+    <footer>feito à mão, com muito café e um pouco de criatividade</footer>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="../js/main.js"></script>
+    <script type="module" src="../js/voz.js"></script>
+    <script src="../js/tema.js" defer></script>
+    <script src="../js/pwa.js"></script>
+</body>
+</html>
