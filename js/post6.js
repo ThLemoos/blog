@@ -4,7 +4,7 @@
     const reduz = matchMedia('(prefers-reduced-motion:reduce)').matches;
     const rnd = (a, b) => a + Math.random() * (b - a);
 
-    const ABRE_EM = new Date('2027-01-01T09:00:00-03:00');
+    const ABRE_EM = new Date('2026-12-06T09:00:00-03:00');
     const MENSAGEM_THIAGO = [
         'Chegou o grande dia!',
         'E eu espero que tenha dado tudo certo.',

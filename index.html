@@ -26,6 +26,7 @@
     <link rel="stylesheet" href="css/novo.css">
     <link rel="stylesheet" href="css/novidades.css">
     <link rel="stylesheet" href="css/apresentacao.css">
+    <link rel="stylesheet" href="css/chaveiro.css">
 </head>
 
 <body>
@@ -43,6 +44,30 @@
                     códigos</span>.</p>
             <div class="hint">role pra baixo ↓</div>
         </section>
+
+        <!-- chaveiro -->
+        <div class="chaveiro" id="chaveiro">
+            <div class="ch-corpo">
+                <span class="ch-corrente"></span>
+                <span class="ch-argola"></span>
+
+                <div class="ch-braco ch-foto" style="transform: rotate(17deg)">
+                    <span class="ch-elos"></span>
+                    <div class="ch-medalha">
+                        <!-- SUA FOTO: salve como img/chaveiro.jpg -->
+                        <img src="img/chaveiro.jpeg" alt="Nós dois" draggable="false"
+                            onerror="this.style.display='none';this.nextElementSibling.style.display='grid'">
+                        <div class="ch-vazio">sua foto<br>aqui</div>
+                    </div>
+                </div>
+
+                <div class="ch-braco ch-frase" style="transform: rotate(-15deg)">
+                    <span class="ch-elos"></span>
+                    <!-- SEU DIZER: troque o texto abaixo -->
+                    <div class="ch-placa">Eu estou aqui pra você e por você ♥</div>
+                </div>
+            </div>
+        </div>
 
         <!-- próximo encontro (você atualiza pelo painel) -->
         <div class="enc" id="encontro" hidden></div>
@@ -164,7 +189,7 @@
                     <p>Não esperava por isso.</p>
                     <span class="mark" aria-hidden="true">Abrir</span>
                 </a>
-                <div class="post locked rv d1" id="post10-card" role="button" tabindex="0" aria-disabled="true">
+                <!--<div class="post locked rv d1" id="post10-card" role="button" tabindex="0" aria-disabled="true">
                     <span class="pn">Post #10</span>
                     <h3>Ainda é surpresa</h3>
                     <p>Estou escrevendo.</p>
@@ -181,7 +206,7 @@
                     <h3>Ainda é surpresa</h3>
                     <p>Estou escrevendo.</p>
                     <span class="mark" aria-hidden="true">🔒</span>
-                </div>
+                </div> -->
 
                 <!-- COMO LIBERAR UM POST: troque o <div class="post locked ..."> por um <a> assim:
                 <a class="post rv" href="posts/post-2.html">
@@ -362,6 +387,7 @@
     <script src="js/tema.js" defer></script>
     <script src="js/pwa.js"></script>
     <script src="js/apresentacao.js"></script>
+    <script src="js/chaveiro.js"></script>
 </body>
 
 </html>
