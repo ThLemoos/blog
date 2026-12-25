@@ -1,0 +1,57 @@
+/* complementa o post2.css */
+#rastreio {
+    text-align: center
+}
+
+#rastreio .acoes {
+    justify-content: center
+}
+
+#rastreio .acoes .cta[hidden] {
+    display: none
+}
+
+#lista:empty {
+    display: none
+}
+
+.emoji {
+    font-size: 4rem;
+    line-height: 1.2;
+    margin: .4rem 0 .8rem;
+    animation: flutua 2.4s ease-in-out infinite
+}
+
+.confete {
+    position: fixed;
+    top: -2rem;
+    z-index: 50;
+    pointer-events: none;
+    animation: cair linear forwards
+}
+
+@keyframes flutua {
+    50% {
+        transform: translateY(-8px) rotate(4deg)
+    }
+}
+
+@keyframes cair {
+    to {
+        transform: translateY(110vh) rotate(360deg)
+    }
+}
+
+@media(prefers-reduced-motion:reduce) {
+    .emoji {
+        animation: none
+    }
+
+    .troca li.surge {
+        opacity: 1
+    }
+
+    .confete {
+        display: none
+    }
+}

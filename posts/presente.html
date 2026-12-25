@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <title>Post #10 · Rastreio do presente</title>
+    <meta name="theme-color" content="#140a1f">
+    <link rel="manifest" href="../manifest.webmanifest">
+    <link rel="icon" href="../favicon.ico" sizes="48x48">
+    <link rel="icon" type="image/svg+xml" href="../img/icons/icon.svg">
+    <link rel="apple-touch-icon" href="../img/icons/apple-touch-icon.png">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-title" content="Nosso Blog">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;1,9..144,300;1,9..144,600&family=DM+Sans:wght@400;500&family=JetBrains+Mono:wght@400&family=Caveat:wght@500&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/post2.css">
+    <link rel="stylesheet" href="../css/presente.css">
+</head>
+
+<body>
+    <canvas id="bg" aria-hidden="true"></canvas>
+    <main class="post-page">
+        <article class="letter">
+            <a class="back" href="../index.html">← Página Inicial</a>
+            <h2 class="rv">Post #10: <em>Seu presente está a caminho!</em></h2>
+            <p class="rv d1">
+                Tem uma encomenda no seu nome. Não precisa sair do lugar, é só acompanhar a entrega.
+            </p>
+            <p class="rv d1" style="text-align: center;">
+                <span class="code">TL Express · pedido nº 2412<br> Entregas com muito carinho e pouca
+                    pontualidade.</span>
+            </p>
+
+            <div class="quiz rv d1" id="rastreio">
+                <div class="bar"><i id="barra"></i></div>
+                <div class="emoji" id="emoji" aria-hidden="true">📦</div>
+                <ul class="troca" id="lista" aria-live="polite"></ul>
+                <div class="acoes"><button type="button" class="cta" id="rastrear">Rastrear meu presente</button></div>
+            </div>
+
+            <p class="rv d2 sig">— <span data-eu>Thiago Lemos</span></p>
+        </article>
+    </main>
+    <footer>feito à mão, com muito café e um pouco de criatividade · v0.2</footer>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="../js/main.js"></script>
+    <script src="../js/presente.js"></script>
+    <script src="../js/tema.js" defer></script>
+    <script src="../js/pwa.js"></script>
+    <script type="module" src="../js/trilha.js"></script>
+</body>
+
+</html>
